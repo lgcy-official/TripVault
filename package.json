@@ -1,0 +1,11 @@
+{
+  "name": "tripvault",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "ruby server.rb",
+    "start": "ruby server.rb"
+  },
+  "dependencies": {}
+}

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TripVault</title>
+    <meta
+      name="description"
+      content="A memory-first travel agent that remembers how you like to move through the world."
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="left-pane" aria-label="TripVault agent">
+        <header class="brand-row">
+          <div>
+            <h1>TripVault</h1>
+          </div>
+          <div id="configBadge" class="config-badge">Checking setup</div>
+        </header>
+
+        <form id="configForm" class="hidden-config" aria-hidden="true">
+          <input id="hydraApiKey" type="password" />
+          <input id="hydraTenantId" type="text" />
+          <input id="openaiApiKey" type="password" />
+          <input id="hydraBaseUrl" type="text" value="https://api.hydradb.com" />
+          <input id="openaiModel" type="text" value="gpt-4.1-mini" />
+          <button id="saveConfigBtn" type="submit">Save</button>
+          <p id="configStatusText"></p>
+        </form>
+        <input id="userName" type="hidden" value="Vince" />
+        <input id="userId" type="hidden" value="demo_traveler" />
+        <button id="seedBtn" class="hidden-action" type="button">Seed demo memory</button>
+
+        <section class="prompt-card" aria-label="Prompt and response">
+          <div class="prompt-header">
+            <div>
+              <p class="section-label">Plan</p>
+            </div>
+            <button id="clearBtn" class="icon-button ghost" type="button">
+              <span aria-hidden="true">↻</span>
+              Reset
+            </button>
+          </div>
+
+          <textarea
+            id="prompt"
+            rows="7"
+            spellcheck="true"
+          >Plan 4 slow days in Lisbon for me and my vegetarian partner. Keep it walkable, not museum-heavy, and avoid early mornings.</textarea>
+
+          <div class="prompt-actions">
+            <button id="planBtn" class="icon-button primary" type="button">
+              <span aria-hidden="true">→</span>
+              Plan trip
+            </button>
+            <p id="runState" class="run-state">Ready</p>
+          </div>
+
+          <div class="chips" aria-label="Example prompts">
+            <button class="chip" data-prompt="Plan 4 slow days in Lisbon for me and my vegetarian partner. Keep it walkable, not museum-heavy, and avoid early mornings.">Lisbon slow trip</button>
+            <button class="chip" data-prompt="I'm deciding between Tokyo and Barcelona for September. Which one fits my old trips better?">Tokyo vs Barcelona</button>
+            <button class="chip" data-prompt="Make me a rainy day version of my Lisbon plan that still feels like me.">Rainy day rewrite</button>
+            <button class="chip" data-prompt="What mistakes from my Rome trip should we avoid on the next trip?">Avoid Rome mistakes</button>
+          </div>
+
+          <article id="responseBox" class="response-box">
+            <p class="section-label">Response</p>
+            <p>
+              Write where you want to go. Each generated plan will appear as a card on the right.
+            </p>
+          </article>
+        </section>
+
+        <section class="trace-panel" aria-label="Execution logs">
+          <div class="trace-header">
+            <div>
+              <p class="section-label">Execution trace</p>
+              <h2>HydraDB write and query logs</h2>
+            </div>
+            <span id="traceCount" class="pill">0 events</span>
+          </div>
+          <div id="traceList" class="trace-list">
+            <div class="empty-state">No trace yet. Run a memory seed or itinerary request.</div>
+          </div>
+        </section>
+      </section>
+
+      <section class="right-pane" aria-label="Organized itinerary">
+        <section class="globe-panel" aria-label="Trip globe">
+          <div class="globe-copy">
+            <p class="section-label">World map</p>
+            <h2>Countries mapped</h2>
+            <p id="globeCount">2 places mapped</p>
+            <div id="globeList" class="globe-list"></div>
+          </div>
+          <div class="globe-stage">
+            <canvas id="globeCanvas" width="420" height="420" aria-label="Interactive globe with trip dots"></canvas>
+            <div class="globe-controls" aria-label="Globe controls">
+              <button id="globeZoomIn" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+              <button id="globeZoomOut" type="button" aria-label="Zoom out" title="Zoom out">-</button>
+              <button id="globeReset" type="button" aria-label="Reset globe" title="Reset globe">↺</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="board-topline">
+          <div>
+            <h2 id="boardTitle">Trip plans</h2>
+          </div>
+        </div>
+
+        <section id="tripStack" class="trip-stack" aria-label="Generated trips">
+          <div class="empty-trip-state">
+            <strong>No trips yet</strong>
+            <span>Your generated itineraries will appear here as expandable cards.</span>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
